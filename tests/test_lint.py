@@ -44,7 +44,7 @@ def test_one_word_in_seventy_stressed_late_scores_99() -> None:
     report = check(Bundle("sea", ("canoe", *filler(49, 20))), {}, SAID)
 
     assert len(report.bundle.words) == 70
-    assert report.warnings == {"canoe": ("not stressed on the first syllable",)}
+    assert report.warnings == {"canoe": ("main stress is not on the first syllable",)}
     assert report.score == 99
 
 

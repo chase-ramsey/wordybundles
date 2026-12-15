@@ -59,7 +59,7 @@ def _word_warnings(
     spoken = pronunciations.get(word, ())
     found = []
     if spoken and not stressed_first(spoken):
-        found.append("not stressed on the first syllable")
+        found.append("main stress is not on the first syllable")
 
     found += [
         f"sounds like {other}"

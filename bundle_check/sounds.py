@@ -40,7 +40,7 @@ def _stressed_first(pronunciation: Pronunciation) -> bool:
 
 
 def stressed_first(pronunciations: Sequence[Pronunciation]) -> bool:
-    """Whether a word can be said with its stress on the first syllable, as `permit` can."""
+    """Whether a word can be said with its main stress on the first syllable, as `permit` can."""
     return any(_stressed_first(p) for p in pronunciations)
 
 
