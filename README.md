@@ -43,7 +43,7 @@ These fail a bundle:
 
 These are warnings. Each word with at least one lowers the score:
 
-- **It is never stressed on its first syllable**, like `canoe`. Names are easier to say when each word starts with its stressed syllable.
+- **Its main stress is never on the first syllable**, like `canoe`. Names are easier to say when each word starts with its stressed syllable.
 - **It sounds like another word of the same length in the bundle**, like `plain` and `plane`, or `beach` and `peach`. Someone hearing the name could write down the wrong one. Both words are warned about.
 - **It is also in another bundle, or in [WordyBin](https://github.com/petergaultney/wordybin)**. A word should point to one theme. When two bundles share a word, it gets a warning in both.
 

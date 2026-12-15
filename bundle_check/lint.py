@@ -86,7 +86,8 @@ def check_all(
     bundles: Sequence[Bundle], wordybin: Set[str], pronunciations: Pronunciations
 ) -> tuple[Report, ...]:
     """Each bundle checked against WordyBin and all the others."""
-    lists = {"wordybin": wordybin} | {b.name: frozenset(b.words) for b in bundles}
+    # WordyBin goes last, so that a bundle of the same name cannot replace it.
+    lists = {b.name: frozenset(b.words) for b in bundles} | {"wordybin": wordybin}
     return tuple(
         check(
             b, {owner: words for owner, words in lists.items() if owner != b.name}, pronunciations

@@ -87,6 +87,14 @@ def test_a_wordybin_word_lowers_the_score() -> None:
     assert report.score == 50
 
 
+def test_a_bundle_named_wordybin_does_not_hide_wordybins_words() -> None:
+    sea, _ = check_all(
+        [Bundle("sea", ("beach",)), Bundle("wordybin", ("otter",))], wordybin_words(), SAID
+    )
+
+    assert sea.warnings == {"beach": ("also in wordybin",)}
+
+
 def test_a_word_in_two_bundles_is_warned_in_both() -> None:
     sea, river = check_all(
         [Bundle("sea", ("otter", "eel")), Bundle("river", ("otter", "fen"))], frozenset(), SAID
