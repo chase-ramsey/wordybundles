@@ -1,0 +1,29 @@
+[project]
+name = "wordybundles"
+version = "0.1.0"
+description = "Themed word bundles for naming lemonaid lemons"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+  "cmudict>=1.1.3",
+  "wordybin==0.2.0",
+]
+
+[dependency-groups]
+dev = [
+  "mypy>=1.18",
+  "pytest>=8.4",
+  "ruff>=0.14",
+]
+
+[tool.mypy]
+strict = true
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
