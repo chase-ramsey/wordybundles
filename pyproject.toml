@@ -1,7 +1,7 @@
 [project]
 name = "wordybundles"
 version = "0.1.0"
-description = "Themed word bundles for naming lemonaid lemons"
+description = "Themed bundles of five- and three-letter words that pair into names"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
