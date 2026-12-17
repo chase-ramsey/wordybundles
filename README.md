@@ -14,7 +14,7 @@ The lint score is the share of a bundle's words that the check has no warning ab
 
 ## Add a bundle
 
-1. Create `bundles/<theme>.txt`, with one lowercase word of five or three letters on each line. The `bundles/` folder holds nothing else, A bundle's name is lowercase letters, digits and hyphens, and `wordybin` is reserved.
+1. Create `bundles/<theme>.txt`, with one lowercase word of five or three letters on each line. The `bundles/` folder holds nothing else. A bundle's name is lowercase letters, digits and hyphens, and `wordybin` is reserved.
 2. Run `uv run check-bundles --write-readme` ([install uv](https://docs.astral.sh/uv/getting-started/installation/)). It checks every bundle and updates the table above.
 3. Open a pull request with both files. The check runs there too.
 
