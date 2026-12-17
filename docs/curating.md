@@ -10,7 +10,7 @@ Split a wide theme into subgenres, and brainstorm each one in turn. Each subgenr
 
 ## 2. List three-letter words first
 
-Most themes have far fewer good three-letter words than five-letter ones, so the three-letter count decides the bundle's size. Divide 1,000 by the number of three-letter words to get the number of five-letter words the bundle needs (see [Theme size](../README.md#theme-size)).
+Most themes have far fewer good three-letter words than five-letter ones, so the three-letter count decides the bundle's size. Divide 1,500, the size step 5 aims for, by the number of three-letter words to get the number of five-letter words the bundle needs (see [Theme size](../README.md#theme-size)).
 
 If you can't find 20 good three-letter words, widen the theme before going further.
 
@@ -26,7 +26,7 @@ Say aloud each word the check lists as not in the dictionary, such as `kaiju`.
 
 The check passes these, but they make weak names:
 
-- **Prefixes and fragments**, like `astro` and `hyper`. Keep one only if it is used as a word in the theme (`neo` in cyberpunk).
+- **Prefixes and fragments**, like `astro` and `hyper`. Keep one only if people say it on its own, as they say `cyber`.
 - **Plurals**, like `atoms`. Use a singular word of the right length instead, or leave the word out.
 - **Brands and trademarks**, like `tesla`.
 - **Words that belong to a neighbouring theme more than this one**, like `golem` and `hydra` in sci-fi.
@@ -39,6 +39,6 @@ About 1,500 leaves room to cut a few words later, such as ones a new bundle shar
 
 ## 6. Order the file and finish
 
-List the five-letter words, then the three-letter words, each in alphabetical order. A reviewer can then see the size at a glance.
+List the five-letter words, then the three-letter words, each in alphabetical order. A reviewer can then find a word quickly, and adding a word changes one line in a predictable place.
 
 Then follow [Add a bundle](../README.md#add-a-bundle) from step 2.
