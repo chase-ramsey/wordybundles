@@ -33,7 +33,6 @@ moose
 myrrh
 nippy
 parka
-party
 peace
 pecan
 plaid
@@ -46,6 +45,7 @@ shawl
 skier
 sleet
 slope
+snowy
 taper
 teddy
 toddy
@@ -66,11 +66,13 @@ ivy
 joy
 lit
 mug
+nap
 nog
 pie
 red
 tag
 tin
+tot
 toy
 tux
 wax
