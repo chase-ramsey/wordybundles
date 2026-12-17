@@ -27,7 +27,7 @@ Say aloud each word the check lists as not in the dictionary, such as `kaiju`.
 The check passes these, but they make weak names:
 
 - **Prefixes and fragments**, like `astro` and `hyper`. Keep one only if it is used as a word in the theme (`neo` in cyberpunk).
-- **Plurals**, like `ogres`. Use the singular.
+- **Plurals**, like `atoms`. Use a singular word of the right length instead, or leave the word out.
 - **Brands and trademarks**, like `tesla`.
 - **Words that belong to a neighbouring theme more than this one**, like `golem` and `hydra` in sci-fi.
 - **Acronyms said as letters**, like `dna`.
