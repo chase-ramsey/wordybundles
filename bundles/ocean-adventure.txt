@@ -7,6 +7,7 @@ brine
 chart
 cleat
 conch
+coral
 crest
 diver
 egret
@@ -24,6 +25,7 @@ manta
 matey
 moray
 naval
+ocean
 otter
 pearl
 plank
@@ -34,6 +36,7 @@ shark
 shoal
 shore
 skiff
+skull
 sloop
 smelt
 sprat

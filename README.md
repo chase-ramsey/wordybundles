@@ -8,10 +8,10 @@ Themed bundles of five- and three-letter words that pair into names. A sea bundl
 
 | Bundle | Names | Lint score |
 |---|---:|---:|
-| [fantasy](bundles/fantasy.txt) | 1,326 | 100% |
-| [ocean-adventure](bundles/ocean-adventure.txt) | 1,269 | 100% |
+| [fantasy](bundles/fantasy.txt) | 1,431 | 96% |
+| [ocean-adventure](bundles/ocean-adventure.txt) | 1,350 | 96% |
 | [sci-fi](bundles/sci-fi.txt) | 1,925 | 100% |
-| [winter-holiday](bundles/winter-holiday.txt) | 1,323 | 100% |
+| [winter-holiday](bundles/winter-holiday.txt) | 1,428 | 96% |
 
 <!-- bundles:end -->
 

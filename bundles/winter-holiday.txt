@@ -16,6 +16,7 @@ cocoa
 ember
 feast
 flake
+frost
 fudge
 gleam
 gravy
@@ -42,6 +43,7 @@ shawl
 skier
 sleet
 slope
+snowy
 taper
 teddy
 toddy
@@ -61,6 +63,7 @@ hot
 hug
 icy
 ivy
+joy
 lit
 mug
 nap
