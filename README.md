@@ -11,6 +11,7 @@ Themed bundles of five- and three-letter words that pair into names. A sea bundl
 | [fantasy](bundles/fantasy.txt) | 1,508 | 100% |
 | [ocean-adventure](bundles/ocean-adventure.txt) | 1,537 | 100% |
 | [sci-fi](bundles/sci-fi.txt) | 1,925 | 100% |
+| [winter-holiday](bundles/winter-holiday.txt) | 1,537 | 100% |
 
 <!-- bundles:end -->
 
