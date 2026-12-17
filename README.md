@@ -6,7 +6,9 @@ Themed bundles of five- and three-letter words that pair into names. A sea bundl
 
 <!-- bundles:start -->
 
-None yet.
+| Bundle | Names | Lint score |
+|---|---:|---:|
+| [sci-fi](bundles/sci-fi.txt) | 2,052 | 100% |
 
 <!-- bundles:end -->
 
