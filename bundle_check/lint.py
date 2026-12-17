@@ -8,7 +8,7 @@ from collections.abc import Mapping, Sequence, Set
 from .sounds import Pronunciations, sound_alike, stressed_first
 
 MINIMUM_NAMES = 1_000  # enough that the same name seldom comes up twice
-MINIMUM_SCORE = 90  # a placeholder until the first bundle is scored
+MINIMUM_SCORE = 95  # lets a bundle share a few words with later bundles and still pass
 
 _WORD = re.compile(r"[a-z]{5}|[a-z]{3}")
 # Needs no escaping in the README table or its links, and contains no comma, so a list of

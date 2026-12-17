@@ -39,7 +39,7 @@ These fail a bundle:
 - a line that is not a lowercase word of five or three letters, including a blank line
 - a word listed more than once
 - fewer than 1,000 names
-- a lint score below 90%, after rounding to a whole percent
+- a lint score below 95%, after rounding to a whole percent
 
 These are warnings. Each word with at least one lowers the score:
 
