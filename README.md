@@ -6,13 +6,17 @@ Themed bundles of five- and three-letter words that pair into names. A sea bundl
 
 <!-- bundles:start -->
 
-None yet.
+| Bundle | Names | Lint score |
+|---|---:|---:|
+| [sci-fi](bundles/sci-fi.txt) | 1,925 | 100% |
 
 <!-- bundles:end -->
 
 The lint score is the share of a bundle's words that the check has no warning about.
 
 ## Add a bundle
+
+[Curate a bundle](docs/curating.md) covers choosing the words.
 
 1. Create `bundles/<theme>.txt`, with one lowercase word of five or three letters on each line. The `bundles/` folder holds nothing else. A bundle's name is lowercase letters, digits and hyphens, and `wordybin` is reserved.
 2. Run `uv run check-bundles --write-readme` ([install uv](https://docs.astral.sh/uv/getting-started/installation/)). It checks every bundle and updates the table above.
@@ -39,7 +43,7 @@ These fail a bundle:
 - a line that is not a lowercase word of five or three letters, including a blank line
 - a word listed more than once
 - fewer than 1,000 names
-- a lint score below 90%, after rounding to a whole percent
+- a lint score below 95%, after rounding to a whole percent
 
 These are warnings. Each word with at least one lowers the score:
 

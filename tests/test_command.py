@@ -52,11 +52,11 @@ def test_a_bad_bundle_fails_even_when_the_readme_is_written(
 
 
 def test_a_score_below_the_minimum_fails(repo: Repo, capsys: pytest.CaptureFixture[str]) -> None:
-    overlap = ("actor", "beach", "brain", "coast", "crane", "grain", "zebra", "mango")
-    repo.add("sea.txt", *overlap, *filler(42, 20))
+    overlap = ("actor", "beach", "brain", "coast")
+    repo.add("sea.txt", *overlap, *filler(46, 20))
 
     assert repo.check("--write-readme") == 1
-    assert "lint score 89%, below 90%" in capsys.readouterr().out
+    assert "lint score 94%, below 95%" in capsys.readouterr().out
 
 
 def test_a_readme_without_markers_fails_and_is_left_alone(repo: Repo) -> None:
