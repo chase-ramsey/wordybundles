@@ -11,6 +11,8 @@ MINIMUM_NAMES = 1_000  # enough that the same name seldom comes up twice
 MINIMUM_SCORE = 90  # a placeholder until the first bundle is scored
 
 _WORD = re.compile(r"[a-z]{5}|[a-z]{3}")
+# Safe in a Markdown table, a link and a comma-separated list of bundles.
+_BUNDLE_NAME = re.compile(r"[a-z0-9-]+")
 
 
 @dataclasses.dataclass(frozen=True)
@@ -115,6 +117,11 @@ def failures(report: Report, minimum_score: int = MINIMUM_SCORE) -> tuple[str, .
 def folder_failures(bundle_files: Sequence[str], others: Sequence[str]) -> tuple[str, ...]:
     """Which entries in the bundles folder should not be there."""
     found = [f"{name} is not a .txt bundle file" for name in others]
+    found += [
+        f"{name}: a bundle's name is lowercase letters, digits and hyphens"
+        for name in bundle_files
+        if not _BUNDLE_NAME.fullmatch(name.removesuffix(".txt"))
+    ]
     if "wordybin.txt" in bundle_files:
         found.append("wordybin.txt: that name belongs to WordyBin's own lists")
 

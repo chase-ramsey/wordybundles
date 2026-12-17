@@ -13,9 +13,10 @@ from .readme import with_table
 
 
 def wordybin_words() -> frozenset[str]:
-    """WordyBin's words, from the two lists in its installed package (pinned in pyproject.toml).
+    """The five- and three-letter words WordyBin encodes with.
 
-    The package keeps them in files beside its code, but has no call that returns them.
+    WordyBin has no function that returns them, so this reads its undocumented word files.
+    pyproject.toml pins wordybin to an exact version because a new release could move them.
     """
     words = files("wordybin") / "words"
     lists = [(words / name).read_text(encoding="utf-8") for name in ("512.txt", "threes.txt")]

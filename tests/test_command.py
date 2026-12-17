@@ -75,7 +75,9 @@ def test_a_missing_readme_fails(repo: Repo) -> None:
     assert not repo.readme.exists()
 
 
-@pytest.mark.parametrize("name", ["notes.md", "wordybin.txt"])
+@pytest.mark.parametrize(
+    "name", ["notes.md", "wordybin.txt", "deep sea.txt", "Ocean.txt", "a|b.txt"]
+)
 def test_a_file_that_cannot_be_a_bundle_fails(
     repo: Repo, capsys: pytest.CaptureFixture[str], name: str
 ) -> None:

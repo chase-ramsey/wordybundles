@@ -1,7 +1,6 @@
 """The README's table of bundles, kept between two marker comments."""
 
 from collections.abc import Sequence
-from urllib.parse import quote
 
 from .lint import Report
 
@@ -14,7 +13,7 @@ def _table(reports: Sequence[Report]) -> str:
         return "None yet."
 
     rows = [
-        f"| [{r.bundle.name}](bundles/{quote(r.bundle.name)}.txt) | {r.bundle.name_count:,} | {r.score}% |"
+        f"| [{r.bundle.name}](bundles/{r.bundle.name}.txt) | {r.bundle.name_count:,} | {r.score}% |"
         for r in sorted(reports, key=lambda r: r.bundle.name)
     ]
     return "\n".join(["| Bundle | Names | Lint score |", "|---|---:|---:|", *rows])

@@ -39,12 +39,6 @@ def test_writing_the_table_twice_changes_nothing() -> None:
     assert with_table(once, REPORTS) == once
 
 
-def test_a_name_with_a_space_still_links() -> None:
-    table = with_table(README, (Report(Bundle("deep sea", ("coral", "eel")), {}, ()),))
-
-    assert "| [deep sea](bundles/deep%20sea.txt) | 1 | 100% |" in table
-
-
 def test_no_bundles() -> None:
     assert f"{START}\n\nNone yet.\n\n{END}" in with_table(README, ())
 
