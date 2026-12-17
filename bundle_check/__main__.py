@@ -3,23 +3,23 @@
 import argparse
 import sys
 from collections.abc import Sequence
+from importlib.resources import files
 from pathlib import Path
 
 import cmudict
-from wordybin.code import encode
 
 from .lint import Report, check_all, describe, failures, folder_failures, parse
 from .readme import with_table
 
 
 def wordybin_words() -> frozenset[str]:
-    """WordyBin's words, read out of `encode` because the package has no call that lists them.
+    """WordyBin's words, from the two lists in its installed package (pinned in pyproject.toml).
 
-    It encodes two bytes as a five-letter word (9 bits) then a three-letter word (7 bits).
+    The package keeps them in files beside its code, but has no call that returns them.
     """
-    fives = (encode(bytes([i >> 1, (i & 1) << 7]), titlecase=False) for i in range(512))
-    threes = (encode(bytes([0, i]), titlecase=False) for i in range(128))
-    return frozenset([name[:5] for name in fives] + [name[5:] for name in threes])
+    words = files("wordybin") / "words"
+    lists = [(words / name).read_text(encoding="utf-8") for name in ("512.txt", "threes.txt")]
+    return frozenset(word for text in lists for word in text.split())
 
 
 def _readme_failures(path: Path, reports: Sequence[Report], write: bool) -> tuple[str, ...]:
