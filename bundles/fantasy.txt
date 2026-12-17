@@ -48,10 +48,8 @@ talon
 thief
 troll
 valor
-wight
 witch
 ale
-asp
 axe
 bog
 den
@@ -72,10 +70,8 @@ ode
 orc
 owl
 rat
-roc
 rod
 sir
-tor
 urn
 woe
 yew

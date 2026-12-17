@@ -1,8 +1,6 @@
 atoll
 barge
-berth
 bilge
-booty
 bosun
 bream
 brine
@@ -11,18 +9,15 @@ cleat
 conch
 crest
 diver
-ducat
 egret
 ferry
 flint
 froth
 heron
-ingot
 inlet
 islet
 jetty
 kayak
-ketch
 krill
 liner
 manta
@@ -35,7 +30,6 @@ plank
 prawn
 rower
 scuba
-scull
 shark
 shoal
 shore
@@ -57,11 +51,9 @@ auk
 aye
 bow
 cap
-cay
 cod
 fin
 fry
-gar
 jib
 lad
 lee

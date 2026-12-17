@@ -4,7 +4,6 @@ berry
 blaze
 bliss
 bough
-camel
 carol
 cedar
 cheer
@@ -12,10 +11,8 @@ chill
 chime
 choir
 cider
-claus
 clove
 cocoa
-cupid
 ember
 feast
 flake
@@ -37,7 +34,6 @@ parka
 peace
 pecan
 plaid
-polka
 quilt
 robin
 santa
@@ -67,9 +63,7 @@ icy
 ivy
 lit
 mug
-nan
 nap
-nip
 nog
 pie
 pop
