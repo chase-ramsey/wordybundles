@@ -35,7 +35,6 @@ pylon
 quark
 radon
 relay
-rigel
 rogue
 rotor
 rover
@@ -51,7 +50,6 @@ titan
 toxin
 umbra
 venus
-vesta
 visor
 wired
 xenon
@@ -80,7 +78,6 @@ orb
 ore
 pad
 pod
-psi
 rad
 ray
 rig
