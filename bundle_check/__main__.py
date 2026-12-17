@@ -16,7 +16,6 @@ def wordybin_words() -> frozenset[str]:
     """The five- and three-letter words WordyBin encodes with.
 
     WordyBin has no function that returns them, so this reads its undocumented word files.
-    pyproject.toml pins wordybin to an exact version because a new release could move them.
     """
     words = files("wordybin") / "words"
     lists = [(words / name).read_text(encoding="utf-8") for name in ("512.txt", "threes.txt")]

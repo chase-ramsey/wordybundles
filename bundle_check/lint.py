@@ -11,7 +11,8 @@ MINIMUM_NAMES = 1_000  # enough that the same name seldom comes up twice
 MINIMUM_SCORE = 90  # a placeholder until the first bundle is scored
 
 _WORD = re.compile(r"[a-z]{5}|[a-z]{3}")
-# Safe in a Markdown table, a link and a comma-separated list of bundles.
+# Needs no escaping in the README table or its links, and contains no comma, so a list of
+# bundle names can be written comma-separated.
 _BUNDLE_NAME = re.compile(r"[a-z0-9-]+")
 
 
