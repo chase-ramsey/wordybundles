@@ -18,7 +18,7 @@ If you can't find 20 good three-letter words, widen the theme before going furth
 
 Put every candidate in `bundles/<theme>.txt`, one per line, and run `uv run check-bundles`. It warns about each word that would lower the score. Ignore the failure about the README's table for now.
 
-Expect to lose many obvious words to [WordyBin](https://github.com/petergaultney/wordybin). It holds 640 common words, and `sci-fi` lost words such as `robot`, `orbit`, `lunar`, `solar`, `space`, `pilot`, `jet` and `hub` to it. Cut those rather than accept the warning. Later bundles may share a few words with yours, and each shared word lowers the score of both bundles.
+Expect to lose many obvious words to [WordyBin](https://github.com/petergaultney/wordybin). It holds 640 common words, and `sci-fi` lost words such as `robot`, `orbit`, `lunar`, `solar`, `space`, `pilot`, `jet` and `hub` to it. Cut them unless a word is strongly on-theme, such as `skull` in `ocean-adventure`. Keep such a word only if the bundle would still pass with one more warning, because a later bundle that shares a word with yours [lowers both scores](../README.md#failures-and-warnings).
 
 Say aloud each word the check lists as not in the dictionary, such as `kaiju`.
 
