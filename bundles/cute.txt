@@ -87,7 +87,6 @@ cot
 cub
 doe
 emu
-ewe
 fur
 hug
 jig
