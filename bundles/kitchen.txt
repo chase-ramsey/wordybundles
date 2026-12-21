@@ -25,7 +25,6 @@ crumb
 crust
 cumin
 curry
-diner
 donut
 dough
 flaky
@@ -61,8 +60,6 @@ panko
 pasta
 patty
 peach
-pecan
-penne
 pesto
 pinto
 poach
@@ -100,13 +97,11 @@ cut
 dab
 dal
 dip
-fat
 fig
 hob
 hot
 lox
 mug
-nom
 oat
 pan
 pea

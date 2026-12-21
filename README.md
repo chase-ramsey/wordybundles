@@ -10,7 +10,7 @@ Themed bundles of five- and three-letter words that pair into names. A sea bundl
 |---|---:|---:|
 | [fantasy](bundles/fantasy.txt) | 2,349 | 97% |
 | [first-names](bundles/first-names.txt) | 5,264 | 99% |
-| [kitchen](bundles/kitchen.txt) | 2,592 | 98% |
+| [kitchen](bundles/kitchen.txt) | 2,325 | 98% |
 | [ocean-adventure](bundles/ocean-adventure.txt) | 2,320 | 95% |
 | [sci-fi](bundles/sci-fi.txt) | 2,800 | 99% |
 | [spooky](bundles/spooky.txt) | 2,132 | 100% |
