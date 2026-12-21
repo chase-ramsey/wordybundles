@@ -7,6 +7,7 @@ arjun
 basil
 bella
 betty
+bingo
 boris
 bruce
 carlo
@@ -44,6 +45,7 @@ hilda
 holly
 homer
 isaac
+jimbo
 jonah
 jorge
 joyce
