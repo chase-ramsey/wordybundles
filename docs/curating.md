@@ -33,7 +33,7 @@ Say aloud each word the check lists as not in the dictionary, such as `kaiju`.
 The check passes these, but they make weak names:
 
 - **Prefixes and fragments**, like `astro` and `hyper`. Keep one only if the theme uses it as a word, as cyberpunk uses `cyber` and `neo`.
-- **Plurals**, like `atoms`. Use a singular word of the right length instead, or cut the word.
+- **Plurals**, like `atoms`. Use a singular word of the right length instead, or cut the word. Keep a plural that is the usual way to say the word, like `moors` and `woods` in `spooky`.
 - **Brands and trademarks**, like `tesla`.
 - **Words that belong to a neighbouring theme more than this one**, like `golem` and `hydra` in sci-fi.
 - **Acronyms said as letters**, like `dna`.
