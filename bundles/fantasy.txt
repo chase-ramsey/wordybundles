@@ -1,11 +1,7 @@
-aegis
 altar
-amber
 anvil
 baron
 beast
-blaze
-bower
 cairn
 chant
 charm
@@ -19,7 +15,6 @@ djinn
 drake
 druid
 dryad
-ducat
 duchy
 elven
 fable
@@ -31,6 +26,7 @@ forge
 genie
 ghoul
 glade
+glyph
 gnome
 golem
 grail
@@ -48,12 +44,10 @@ lance
 liege
 magic
 magus
-mount
 nymph
 oaken
 pixie
 plume
-quaff
 queen
 quest
 quill
@@ -61,11 +55,12 @@ realm
 regal
 reign
 relic
+revel
+rider
 rowan
 ruins
 runic
 satyr
-scion
 shade
 shire
 sling
@@ -91,7 +86,6 @@ bog
 den
 elf
 elm
-ent
 fae
 fen
 foe
@@ -103,12 +97,10 @@ imp
 inn
 ire
 kin
-mug
 oaf
 ode
 orc
 owl
-ram
 rat
 roc
 rod
