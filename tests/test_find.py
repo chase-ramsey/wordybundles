@@ -56,3 +56,10 @@ def test_the_command_can_list_one_length(
 
     assert "ash" in listed
     assert {len(word) for word in listed} == {3}
+
+
+def test_the_command_fails_on_a_missing_folder(tmp_path: Path) -> None:
+    with pytest.raises(SystemExit) as raised:
+        main([str(tmp_path / "nope")])
+
+    assert raised.value.code == 2

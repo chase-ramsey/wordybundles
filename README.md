@@ -11,7 +11,7 @@ Themed bundles of five- and three-letter words that pair into names. A sea bundl
 | [fantasy](bundles/fantasy.txt) | 1,431 | 96% |
 | [ocean-adventure](bundles/ocean-adventure.txt) | 1,350 | 96% |
 | [sci-fi](bundles/sci-fi.txt) | 1,925 | 100% |
-| [spooky](bundles/spooky.txt) | 2,324 | 100% |
+| [spooky](bundles/spooky.txt) | 2,296 | 100% |
 
 <!-- bundles:end -->
 
@@ -42,7 +42,7 @@ If another bundle merges before yours, rebase and run step 2 again. Both pull re
 
 ### Theme size
 
-A bundle must make at least 1,000 names. Every five-letter word pairs with every three-letter word, so multiply the two counts. Aim for 80 to 100 five-letter words and at least 25 three-letter words, which make at least 2,000 names, so that names seldom repeat a word ([Size each list](docs/curating.md#2-size-each-list)).
+A bundle must make at least 1,000 names. Every five-letter word pairs with every three-letter word, so multiply the two counts. Aim for 80 to 100 five-letter words and at least 25 three-letter words, which make at least 2,000 names. Longer lists repeat words less often ([Size each list](docs/curating.md#2-size-each-list)).
 
 Most themes have few three-letter words, so list those before you choose one: `uv run find-words --length 3` lists every three-letter word no bundle holds. If you are adding words that barely fit, use a wider theme, such as `sea` rather than `fish`.
 
