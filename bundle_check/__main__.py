@@ -7,9 +7,9 @@ from pathlib import Path
 
 import cmudict
 
-from .lint import Report, check_all, describe, failures, folder_failures, parse
+from .lint import Report, check_all, describe, failures, folder_failures
 from .readme import with_table
-from .wordybin import wordybin_words
+from .sources import bundle_files, read_bundles, wordybin_words
 
 
 def _readme_failures(path: Path, reports: Sequence[Report], write: bool) -> tuple[str, ...]:
@@ -65,11 +65,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     folder: Path = args.folder
     # A missing folder counts as no bundles. If the README's table lists any, it is then out of
     # date and the run fails.
-    paths = sorted(folder.iterdir()) if folder.is_dir() else []
-    visible = [p for p in paths if not p.name.startswith(".")]
-    files = [p for p in visible if p.is_file() and p.suffix == ".txt"]
-    others = [p for p in visible if p not in files]
-    bundles = [parse(p.stem, p.read_text(encoding="utf-8", errors="replace")) for p in files]
+    files, others = bundle_files(folder)
+    bundles = read_bundles(files)
     if not bundles:
         print(f"{folder} holds no bundles")
 

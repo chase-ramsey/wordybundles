@@ -56,28 +56,39 @@ def parse(name: str, text: str) -> Bundle:
     )
 
 
-def _word_warnings(
-    word: str, bundle: Bundle, taken: Mapping[str, Set[str]], pronunciations: Pronunciations
+def word_warnings(
+    word: str, taken: Mapping[str, Set[str]], pronunciations: Pronunciations
 ) -> tuple[str, ...]:
+    """The warnings about *word* that do not depend on the rest of its bundle: its stress, and
+    each word list in *taken* that holds it."""
     spoken = pronunciations.get(word, ())
     found = []
     if spoken and not stressed_first(spoken):
         found.append("main stress is not on the first syllable")
 
-    found += [
+    found += [f"also in {owner}" for owner, words in taken.items() if word in words]
+    return tuple(found)
+
+
+def _bundle_word_warnings(
+    word: str, bundle: Bundle, taken: Mapping[str, Set[str]], pronunciations: Pronunciations
+) -> tuple[str, ...]:
+    spoken = pronunciations.get(word, ())
+    sound = tuple(
         f"sounds like {other}"
         for other in bundle.words
         if other != word
         and len(other) == len(word)
         and sound_alike(spoken, pronunciations.get(other, ()))
-    ]
-    found += [f"also in {owner}" for owner, words in taken.items() if word in words]
-    return tuple(found)
+    )
+    return word_warnings(word, taken, pronunciations) + sound
 
 
 def check(bundle: Bundle, taken: Mapping[str, Set[str]], pronunciations: Pronunciations) -> Report:
     """*taken* maps the name of each other word list to its words, which *bundle* should not repeat."""
-    warnings = {word: _word_warnings(word, bundle, taken, pronunciations) for word in bundle.words}
+    warnings = {
+        word: _bundle_word_warnings(word, bundle, taken, pronunciations) for word in bundle.words
+    }
     return Report(
         bundle=bundle,
         warnings={word: found for word, found in warnings.items() if found},

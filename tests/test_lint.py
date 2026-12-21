@@ -3,7 +3,7 @@ import pytest
 from words import filler
 
 from bundle_check.lint import Bundle, check, check_all, failures, parse
-from bundle_check.wordybin import wordybin_words
+from bundle_check.sources import wordybin_words
 
 SAID = cmudict.dict()
 

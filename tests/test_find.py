@@ -17,26 +17,27 @@ SAID = {
 
 
 def test_lists_five_letter_words_then_three_letter_words_each_in_order() -> None:
-    assert unused_words(SAID, frozenset()) == ("abbey", "coral", "ash", "eel")
+    assert unused_words(SAID, {}) == ("abbey", "coral", "ash", "eel")
 
 
 def test_leaves_out_taken_words() -> None:
-    assert unused_words(SAID, {"coral", "eel"}) == ("abbey", "ash")
+    assert unused_words(SAID, {"sea": {"coral", "eel"}}) == ("abbey", "ash")
 
 
 def test_leaves_out_words_stressed_later() -> None:
-    assert "canoe" not in unused_words(SAID, frozenset())
+    assert "canoe" not in unused_words(SAID, {})
 
 
 @pytest.mark.parametrize("word", ["kelp", "o'neil", "ma'am"])
 def test_leaves_out_what_is_not_a_bundle_word(word: str) -> None:
-    assert word not in unused_words(SAID, frozenset())
+    assert word not in unused_words(SAID, {})
 
 
 def test_the_command_leaves_out_bundle_and_wordybin_words(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     (tmp_path / "sea.txt").write_text("coral\neel\n")
+    (tmp_path / ".draft.txt").write_text("abbey\n")  # hidden, so not a bundle
 
     assert main([str(tmp_path)]) == 0
     listed = capsys.readouterr().out.split()
