@@ -4,7 +4,7 @@ How to choose a bundle's words so it passes the check and makes good names. The 
 
 ## 1. Pick a wide theme
 
-A bundle needs 80 to 100 five-letter words and at least 25 three-letter words (step 2), so pick a theme wide enough to fill both with words people know. `sci-fi` works better than `robots`, and `spooky` better than `gothic-horror`, whose strongest words `fantasy` and WordyBin already hold.
+A bundle needs long lists of both five- and three-letter words (step 2), so pick a theme wide enough to fill both with words people know. `sci-fi` works better than `robots`, and `spooky` better than `gothic-horror`, whose strongest words `fantasy` and WordyBin already hold.
 
 Split a wide theme into subgenres, and brainstorm each one in turn. Each subgenre brings different words, and they still belong to the same theme. For `sci-fi`: space and planets, aliens, robots, physics, space opera, cyberpunk, steampunk, post-apocalyptic, space western. For `spooky`: gothic, Halloween, haunted houses, graveyards, witches, classic monsters.
 
@@ -18,7 +18,7 @@ Most themes have far fewer good three-letter words than five-letter ones, so fin
 
 - **Brainstorm each subgenre** from step 1. This finds most five-letter words.
 - **Read every unused three-letter word.** `uv run find-words --length 3` lists the three-letter words in the [CMU Pronouncing Dictionary](http://www.speech.cs.cmu.edu/cgi-bin/cmudict) that are stressed on the first syllable and that no bundle or WordyBin holds. There are about 1,300, and reading them all finds words a brainstorm misses: `spooky` gained `caw`, `pew`, `tor` and `eek` this way.
-- **Search the five-letter list** with `uv run find-words --length 5 | grep <pattern>`. It is too long to read, about 13,000 words and mostly surnames and acronyms, and searching it is slow going: 450 words that start with `cr`, `gh` or `sh` gave `spooky` one word, `croak`.
+- **Search the five-letter list** with `uv run find-words --length 5 | grep <pattern>`. It is too long to read, about 13,000 words and mostly surnames and acronyms, and searching it is slow going: the 261 words that start with `cr`, `gh` or `sh` gave `spooky` one word, `croak`.
 
 ## 4. Screen the candidates
 

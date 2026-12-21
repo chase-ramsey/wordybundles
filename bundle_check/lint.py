@@ -96,12 +96,17 @@ def check(bundle: Bundle, taken: Mapping[str, Set[str]], pronunciations: Pronunc
     )
 
 
+def word_lists(bundles: Sequence[Bundle], wordybin: Set[str]) -> dict[str, Set[str]]:
+    """Each bundle's words, and WordyBin's, by the name of their list."""
+    # WordyBin goes last, so that a bundle of the same name cannot replace it.
+    return {b.name: frozenset(b.words) for b in bundles} | {"wordybin": wordybin}
+
+
 def check_all(
     bundles: Sequence[Bundle], wordybin: Set[str], pronunciations: Pronunciations
 ) -> tuple[Report, ...]:
     """Each bundle checked against WordyBin and all the others."""
-    # WordyBin goes last, so that a bundle of the same name cannot replace it.
-    lists = {b.name: frozenset(b.words) for b in bundles} | {"wordybin": wordybin}
+    lists = word_lists(bundles, wordybin)
     return tuple(
         check(
             b, {owner: words for owner, words in lists.items() if owner != b.name}, pronunciations

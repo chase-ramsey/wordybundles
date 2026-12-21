@@ -11,7 +11,7 @@ from pathlib import Path
 
 import cmudict
 
-from .lint import WORD, word_warnings
+from .lint import WORD, word_lists, word_warnings
 from .sounds import Pronunciations
 from .sources import bundle_files, read_bundles, wordybin_words
 
@@ -45,7 +45,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.error(f"there is no {args.folder} folder; give the folder that holds the bundles")
 
     bundles = read_bundles(bundle_files(args.folder)[0])
-    taken = {b.name: frozenset(b.words) for b in bundles} | {"wordybin": wordybin_words()}
+    taken = word_lists(bundles, wordybin_words())
     for word in unused_words(cmudict.dict(), taken):
         if args.length in (None, len(word)):
             print(word)
