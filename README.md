@@ -9,8 +9,8 @@ Themed bundles of five- and three-letter words that pair into names. A sea bundl
 | Bundle | Names | Lint score |
 |---|---:|---:|
 | [fantasy](bundles/fantasy.txt) | 2,349 | 97% |
-| [first-names](bundles/first-names.txt) | 5,264 | 100% |
-| [ocean-adventure](bundles/ocean-adventure.txt) | 1,350 | 96% |
+| [first-names](bundles/first-names.txt) | 5,264 | 99% |
+| [ocean-adventure](bundles/ocean-adventure.txt) | 2,320 | 96% |
 | [sci-fi](bundles/sci-fi.txt) | 1,925 | 100% |
 | [spooky](bundles/spooky.txt) | 2,132 | 100% |
 
@@ -45,7 +45,7 @@ If another bundle merges before yours, rebase and run step 2 again. Both pull re
 
 A bundle must make at least 1,000 names. Every five-letter word pairs with every three-letter word, so multiply the two counts. Aim for 80 to 100 five-letter words and at least 25 three-letter words, which make at least 2,000 names. Longer lists repeat words less often ([Size each list](docs/curating.md#2-size-each-list)).
 
-Most themes have few three-letter words, so list those before you choose one: `uv run find-words --length 3` lists every three-letter word no bundle holds. If you are adding words that barely fit, use a wider theme, such as `sea` rather than `fish`.
+Most themes have few three-letter words, so list those before you choose one, with `uv run find-words --length 3` ([Find words](docs/curating.md#3-find-words)). If you are adding words that barely fit, use a wider theme, such as `sea` rather than `fish`.
 
 ### Failures and warnings
 
