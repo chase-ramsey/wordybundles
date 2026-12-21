@@ -13,6 +13,7 @@ dependencies = [
 
 [project.scripts]
 check-bundles = "bundle_check.__main__:main"
+find-words = "bundle_check.find:main"
 
 [build-system]
 requires = ["hatchling"]

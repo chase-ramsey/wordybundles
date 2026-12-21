@@ -3,23 +3,13 @@
 import argparse
 import sys
 from collections.abc import Sequence
-from importlib.resources import files
 from pathlib import Path
 
 import cmudict
 
 from .lint import Report, check_all, describe, failures, folder_failures, parse
 from .readme import with_table
-
-
-def wordybin_words() -> frozenset[str]:
-    """The five- and three-letter words WordyBin encodes with.
-
-    WordyBin has no function that returns them, so this reads its undocumented word files.
-    """
-    words = files("wordybin") / "words"
-    lists = [(words / name).read_text(encoding="utf-8") for name in ("512.txt", "threes.txt")]
-    return frozenset(word for text in lists for word in text.split())
+from .wordybin import wordybin_words
 
 
 def _readme_failures(path: Path, reports: Sequence[Report], write: bool) -> tuple[str, ...]:

@@ -10,7 +10,7 @@ from .sounds import Pronunciations, sound_alike, stressed_first
 MINIMUM_NAMES = 1_000  # enough that the same name seldom comes up twice
 MINIMUM_SCORE = 95  # a 100-word bundle can have 5 words with warnings and still pass
 
-_WORD = re.compile(r"[a-z]{5}|[a-z]{3}")
+WORD = re.compile(r"[a-z]{5}|[a-z]{3}")
 # Needs no escaping in the README table or its links, and contains no comma, so a list of
 # bundle names can be written comma-separated.
 _BUNDLE_NAME = re.compile(r"[a-z0-9-]+")
@@ -47,11 +47,11 @@ class Report:
 def parse(name: str, text: str) -> Bundle:
     # Not `splitlines`, which also splits on control characters that should be malformed.
     lines = text.removesuffix("\n").split("\n")
-    counts = Counter(line for line in lines if _WORD.fullmatch(line))
+    counts = Counter(line for line in lines if WORD.fullmatch(line))
     return Bundle(
         name=name,
         words=tuple(counts),
-        malformed=tuple((i, s) for i, s in enumerate(lines, 1) if not _WORD.fullmatch(s)),
+        malformed=tuple((i, s) for i, s in enumerate(lines, 1) if not WORD.fullmatch(s)),
         duplicates=tuple(word for word, count in counts.items() if count > 1),
     )
 
