@@ -4,17 +4,23 @@ How to choose a bundle's words so it passes the check and makes good names. The 
 
 ## 1. Pick a wide theme
 
-A bundle needs at least 1,000 names, so pick a theme wide enough to fill that with words people know. `sci-fi` works better than `robots`.
+A bundle needs 80 to 100 five-letter words and at least 25 three-letter words (step 2), so pick a theme wide enough to fill both with words people know. `sci-fi` works better than `robots`, and `spooky` better than `gothic-horror`, whose strongest words `fantasy` and WordyBin already hold.
 
-Split a wide theme into subgenres, and brainstorm each one in turn. Each subgenre brings different words, and they still belong to the same theme. For `sci-fi`: space and planets, aliens, robots, physics, space opera, cyberpunk, steampunk, post-apocalyptic, space western.
+Split a wide theme into subgenres, and brainstorm each one in turn. Each subgenre brings different words, and they still belong to the same theme. For `sci-fi`: space and planets, aliens, robots, physics, space opera, cyberpunk, steampunk, post-apocalyptic, space western. For `spooky`: gothic, Halloween, haunted houses, graveyards, witches, classic monsters.
 
-## 2. List three-letter words first
+## 2. Size each list
 
-Most themes have far fewer good three-letter words than five-letter ones, so the three-letter count decides the bundle's size. Divide 1,500 names, the target in step 5, by the number of three-letter words. The result is the number of five-letter words the bundle needs (see [Theme size](../README.md#theme-size)).
+Aim for 80 to 100 five-letter words and at least 25 three-letter words. Each half of a name is drawn from its own list of words, so the length of each list decides how soon a word comes back. The number of names does not: 50 five-letter and 30 three-letter words make 1,500 names, but 20 names from them repeat a five-letter word 99% of the time ([Choose how many bundles](../README.md#choose-how-many-bundles)). Past 100 five-letter words, most themes run out of good ones. Don't add strained words to reach a number.
 
-If you can't find 20 good three-letter words, widen the theme before going further.
+Most themes have far fewer good three-letter words than five-letter ones, so find those first. If you can't reach both targets with words that fit, widen the theme before going further.
 
-## 3. Screen the candidates
+## 3. Find words
+
+- **Brainstorm each subgenre** from step 1. This finds most five-letter words.
+- **Read every unused three-letter word.** `uv run find-words --length 3` lists the three-letter words in the [CMU Pronouncing Dictionary](http://www.speech.cs.cmu.edu/cgi-bin/cmudict) that are stressed on the first syllable and that no bundle or WordyBin holds. There are about 1,300, and reading them all finds words a brainstorm misses: `spooky` gained `caw`, `pew`, `tor` and `eek` this way.
+- **Search the five-letter list** with `uv run find-words --length 5 | grep <pattern>`. It is too long to read, about 13,000 words and mostly surnames and acronyms, and searching it is slow going: 450 words that start with `cr`, `gh` or `sh` gave `spooky` one word, `croak`.
+
+## 4. Screen the candidates
 
 Put every candidate in `bundles/<theme>.txt`, one per line, and run `uv run check-bundles`. It warns about each word that would lower the score. Ignore the failure about the README's table for now.
 
@@ -22,7 +28,7 @@ Expect to lose many obvious words to [WordyBin](https://github.com/petergaultney
 
 Say aloud each word the check lists as not in the dictionary, such as `kaiju`.
 
-## 4. Cut what reads badly in a name
+## 5. Cut what reads badly in a name
 
 The check passes these, but they make weak names:
 
@@ -32,10 +38,6 @@ The check passes these, but they make weak names:
 - **Words that belong to a neighbouring theme more than this one**, like `golem` and `hydra` in sci-fi.
 - **Acronyms said as letters**, like `dna`.
 - **Words few people know.** Someone should recognise both halves of a name without looking them up.
-
-## 5. Aim for about 1,500 names
-
-About 1,500 leaves room to cut a few words later, such as ones a new bundle shares, and stay above 1,000. Don't add strained words to reach a number.
 
 ## 6. Order the file and finish
 

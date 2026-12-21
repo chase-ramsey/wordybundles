@@ -16,6 +16,19 @@ Themed bundles of five- and three-letter words that pair into names. A sea bundl
 
 The lint score is the share of a bundle's words that the check has no warning about.
 
+## Choose how many bundles
+
+Select at least three bundles. Each half of a name comes from any of the bundles you select, so the more words they hold between them, the less often a word comes back. This is the chance that 20 names share a word, for bundles of 90 five-letter and 25 three-letter words:
+
+| Bundles | Five-letter word repeated | Three-letter word repeated |
+|---|---:|---:|
+| 1 | 90% | over 99% |
+| 3 | 51% | 94% |
+| 5 | 35% | 80% |
+| WordyBin alone | 31% | 79% |
+
+Three-letter words repeat often even in WordyBin, which has only 128 of them.
+
 ## Add a bundle
 
 [Curate a bundle](docs/curating.md) covers choosing the words.
@@ -28,13 +41,7 @@ If another bundle merges before yours, rebase and run step 2 again. Both pull re
 
 ### Theme size
 
-A bundle must make at least 1,000 names. Every five-letter word pairs with every three-letter word, so multiply the two counts:
-
-| Five-letter words | Three-letter words | Names |
-|---:|---:|---:|
-| 100 | 10 | 1,000 |
-| 50 | 20 | 1,000 |
-| 40 | 25 | 1,000 |
+A bundle must make at least 1,000 names. Every five-letter word pairs with every three-letter word, so multiply the two counts. Aim well above that: 80 to 100 five-letter words and at least 25 three-letter words, so that names seldom repeat a word ([Size each list](docs/curating.md#2-size-each-list)).
 
 Most themes have few three-letter words, so list those before you choose one. If you are adding words that barely fit, use a wider theme, such as `sea` rather than `fish`.
 
