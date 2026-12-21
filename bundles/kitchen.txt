@@ -74,7 +74,6 @@ shred
 sieve
 smoky
 spicy
-steam
 steep
 sumac
 sushi
@@ -96,11 +95,11 @@ bun
 cut
 dab
 dal
-dip
 fig
 hob
 hot
 lox
+mac
 mug
 oat
 pan
