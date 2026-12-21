@@ -34,7 +34,6 @@ freya
 gemma
 ginny
 greta
-harry
 hazel
 heidi
 helen
@@ -108,7 +107,6 @@ dee
 don
 eli
 eva
-gia
 gil
 gus
 hal
@@ -120,7 +118,6 @@ kai
 kay
 ken
 leo
-lia
 lou
 max
 meg
