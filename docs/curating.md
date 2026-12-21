@@ -16,9 +16,9 @@ Most themes have far fewer good three-letter words than five-letter ones, so fin
 
 ## 3. Find words
 
+- **Read every unused three-letter word.** `uv run find-words --length 3` lists the three-letter words in the [CMU Pronouncing Dictionary](http://www.speech.cs.cmu.edu/cgi-bin/cmudict) that are stressed on the first syllable and that no bundle or WordyBin holds. There are about 1,300, and reading them all finds words a brainstorm misses: `spooky` gained `caw`, `pew`, `tor` and `lid` this way.
 - **Brainstorm each subgenre** from step 1. This finds most five-letter words.
-- **Read every unused three-letter word.** `uv run find-words --length 3` lists the three-letter words in the [CMU Pronouncing Dictionary](http://www.speech.cs.cmu.edu/cgi-bin/cmudict) that are stressed on the first syllable and that no bundle or WordyBin holds. There are about 1,300, and reading them all finds words a brainstorm misses: `spooky` gained `caw`, `pew`, `tor` and `eek` this way.
-- **Search the five-letter list** with `uv run find-words --length 5 | grep <pattern>`. It is too long to read, about 13,000 words and mostly surnames and acronyms, and searching it is slow going: the 261 words that start with `cr`, `gh` or `sh` gave `spooky` one word, `croak`.
+- **Search the five-letter list** with `uv run find-words --length 5 | grep <pattern>`. It is too long to read, about 13,000 words and mostly surnames and acronyms, and searching it is slow going: the 261 words that start with `cr`, `gh` or `sh` gave `spooky` one word its brainstorm missed, `croak`.
 
 ## 4. Screen the candidates
 

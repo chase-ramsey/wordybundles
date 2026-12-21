@@ -1,5 +1,5 @@
 """List the words a new bundle could take: every five- and three-letter word in the CMU Pronouncing
-Dictionary that is stressed on the first syllable and that no bundle, nor WordyBin, holds.
+Dictionary that is stressed on the first syllable and that no bundle or WordyBin holds.
 
 Search the list for a theme's words, for example with `grep`.
 """
@@ -17,8 +17,8 @@ from .sources import bundle_files, read_bundles, wordybin_words
 
 
 def unused_words(pronunciations: Pronunciations, taken: Mapping[str, Set[str]]) -> tuple[str, ...]:
-    """The words in *pronunciations* that the check would not warn about on their own, for stress
-    or for being in *taken*: the five-letter ones, then the three-letter ones, each in
+    """The five- and three-letter words in *pronunciations* that are stressed on the first
+    syllable and in no list in *taken*: the five-letter ones, then the three-letter ones, each in
     alphabetical order."""
     found = [
         word
