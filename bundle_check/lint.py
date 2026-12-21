@@ -10,7 +10,7 @@ from .sounds import Pronunciations, sound_alike, stressed_first
 MINIMUM_NAMES = 1_000  # enough that the same name seldom comes up twice
 MINIMUM_SCORE = 95  # a 100-word bundle can have 5 words with warnings and still pass
 
-_WORD = re.compile(r"[a-z]{5}|[a-z]{3}")
+WORD = re.compile(r"[a-z]{5}|[a-z]{3}")
 # Needs no escaping in the README table or its links, and contains no comma, so a list of
 # bundle names can be written comma-separated.
 _BUNDLE_NAME = re.compile(r"[a-z0-9-]+")
@@ -47,37 +47,48 @@ class Report:
 def parse(name: str, text: str) -> Bundle:
     # Not `splitlines`, which also splits on control characters that should be malformed.
     lines = text.removesuffix("\n").split("\n")
-    counts = Counter(line for line in lines if _WORD.fullmatch(line))
+    counts = Counter(line for line in lines if WORD.fullmatch(line))
     return Bundle(
         name=name,
         words=tuple(counts),
-        malformed=tuple((i, s) for i, s in enumerate(lines, 1) if not _WORD.fullmatch(s)),
+        malformed=tuple((i, s) for i, s in enumerate(lines, 1) if not WORD.fullmatch(s)),
         duplicates=tuple(word for word, count in counts.items() if count > 1),
     )
 
 
-def _word_warnings(
-    word: str, bundle: Bundle, taken: Mapping[str, Set[str]], pronunciations: Pronunciations
+def word_warnings(
+    word: str, taken: Mapping[str, Set[str]], pronunciations: Pronunciations
 ) -> tuple[str, ...]:
+    """The warnings about *word* that do not depend on the rest of its bundle: its stress, and
+    each word list in *taken* that holds it."""
     spoken = pronunciations.get(word, ())
     found = []
     if spoken and not stressed_first(spoken):
         found.append("main stress is not on the first syllable")
 
-    found += [
+    found += [f"also in {owner}" for owner, words in taken.items() if word in words]
+    return tuple(found)
+
+
+def _bundle_word_warnings(
+    word: str, bundle: Bundle, taken: Mapping[str, Set[str]], pronunciations: Pronunciations
+) -> tuple[str, ...]:
+    spoken = pronunciations.get(word, ())
+    sound = tuple(
         f"sounds like {other}"
         for other in bundle.words
         if other != word
         and len(other) == len(word)
         and sound_alike(spoken, pronunciations.get(other, ()))
-    ]
-    found += [f"also in {owner}" for owner, words in taken.items() if word in words]
-    return tuple(found)
+    )
+    return word_warnings(word, taken, pronunciations) + sound
 
 
 def check(bundle: Bundle, taken: Mapping[str, Set[str]], pronunciations: Pronunciations) -> Report:
     """*taken* maps the name of each other word list to its words, which *bundle* should not repeat."""
-    warnings = {word: _word_warnings(word, bundle, taken, pronunciations) for word in bundle.words}
+    warnings = {
+        word: _bundle_word_warnings(word, bundle, taken, pronunciations) for word in bundle.words
+    }
     return Report(
         bundle=bundle,
         warnings={word: found for word, found in warnings.items() if found},
@@ -85,12 +96,17 @@ def check(bundle: Bundle, taken: Mapping[str, Set[str]], pronunciations: Pronunc
     )
 
 
+def word_lists(bundles: Sequence[Bundle], wordybin: Set[str]) -> dict[str, Set[str]]:
+    """Each bundle's words, and WordyBin's, by the name of their list."""
+    # WordyBin goes last, so that a bundle of the same name cannot replace it.
+    return {b.name: frozenset(b.words) for b in bundles} | {"wordybin": wordybin}
+
+
 def check_all(
     bundles: Sequence[Bundle], wordybin: Set[str], pronunciations: Pronunciations
 ) -> tuple[Report, ...]:
     """Each bundle checked against WordyBin and all the others."""
-    # WordyBin goes last, so that a bundle of the same name cannot replace it.
-    lists = {b.name: frozenset(b.words) for b in bundles} | {"wordybin": wordybin}
+    lists = word_lists(bundles, wordybin)
     return tuple(
         check(
             b, {owner: words for owner, words in lists.items() if owner != b.name}, pronunciations

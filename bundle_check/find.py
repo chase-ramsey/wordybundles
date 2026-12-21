@@ -1,0 +1,57 @@
+"""List the words a new bundle could take: every five- and three-letter word in the CMU Pronouncing
+Dictionary that is stressed on the first syllable and that no bundle or WordyBin holds.
+
+Search the list for a theme's words, for example with `grep`.
+"""
+
+import argparse
+import sys
+from collections.abc import Mapping, Sequence, Set
+from pathlib import Path
+
+import cmudict
+
+from .lint import WORD, word_lists, word_warnings
+from .sounds import Pronunciations
+from .sources import bundle_files, read_bundles, wordybin_words
+
+
+def unused_words(pronunciations: Pronunciations, taken: Mapping[str, Set[str]]) -> tuple[str, ...]:
+    """The five- and three-letter words in *pronunciations* that are stressed on the first
+    syllable and in no list in *taken*: the five-letter ones, then the three-letter ones, each in
+    alphabetical order."""
+    found = [
+        word
+        for word in pronunciations
+        if WORD.fullmatch(word) and not word_warnings(word, taken, pronunciations)
+    ]
+    return tuple(sorted(found, key=lambda word: (-len(word), word)))
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="find-words", description=__doc__)
+    parser.add_argument(
+        "folder",
+        nargs="?",
+        type=Path,
+        default=Path("bundles"),
+        help="holds the bundles (default: bundles)",
+    )
+    parser.add_argument(
+        "--length", type=int, choices=(5, 3), help="list only the words of this length"
+    )
+    args = parser.parse_args(argv)
+    if not args.folder.is_dir():
+        parser.error(f"there is no {args.folder} folder; give the folder that holds the bundles")
+
+    bundles = read_bundles(bundle_files(args.folder)[0])
+    taken = word_lists(bundles, wordybin_words())
+    for word in unused_words(cmudict.dict(), taken):
+        if args.length in (None, len(word)):
+            print(word)
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
